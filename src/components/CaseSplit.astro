@@ -1,0 +1,45 @@
+---
+// Mirrors Figma "Split cards": who did what, as a row of short cards (stacked on phones).
+interface Props {
+  cards: { title: string; body: string }[];
+  tint: string;
+}
+const { cards, tint } = Astro.props;
+---
+<ul class="split" style={`--tint:${tint}`} data-reveal>
+  {cards.map((card) => (
+    <li class="split__card">
+      <h3 class="t-h3">{card.title}</h3>
+      <p class="t-body">{card.body}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-24);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .split__card {
+    display: grid;
+    align-content: start;
+    gap: var(--space-12);
+    padding: var(--space-32);
+    border-radius: var(--radius-lg);
+    background: var(--tint);
+  }
+  @media (max-width: 767px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-16);
+    }
+    .split__card {
+      padding: var(--space-24);
+      border-radius: var(--radius-md);
+    }
+  }
+</style>

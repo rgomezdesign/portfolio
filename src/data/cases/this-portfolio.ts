@@ -1,33 +1,56 @@
 import type { CaseStudy } from './types';
 
-// Mirrors Figma "Portfolio system · Desktop 1440" / "· Mobile 390".
-export const portfolioSystem: CaseStudy = {
-  slug: 'portfolio-system',
-  eyebrow: 'Design system · My own work',
-  title: 'Portfolio design system',
-  lead: 'The system behind this site. One set of tokens and components, named the same in Figma and in the code.',
+// Mirrors Figma "This portfolio · Desktop 1440" / "· Mobile 390" (was "Portfolio system").
+export const thisPortfolio: CaseStudy = {
+  slug: 'this-portfolio',
+  eyebrow: 'Design & build · My own work',
+  title: 'This portfolio',
+  lead: 'I designed this site in Figma and used AI tools to speed up the build. One system on both sides, and a workflow that keeps them in sync.',
   meta: [
-    { label: 'Role', value: 'Designer, solo' },
-    { label: 'Type', value: 'Design system' },
+    { label: 'Role', value: 'Designer and builder' },
+    { label: 'Type', value: 'Website + design system' },
     { label: 'Tools', value: 'Figma, Astro, Claude Code' },
     { label: 'Year', value: '2026' },
   ],
-  cover: { kind: 'parts', caption: 'Some of the parts: tabs, buttons, tags, links and a project card. Every color here is a token.' },
+  cover: { kind: 'parts', caption: 'Some of the parts: buttons, tags, links and a project card. Every color here is a token.' },
   chapters: [
     [
       {
         type: 'section',
         kicker: 'Overview',
-        title: 'One place, not five',
+        title: 'From template to my own code',
         body: [
-          'This site shows very different work: apps, websites and videos. I wanted it to feel like one place, not five. So I built a small system first. Tokens for color, space and type, plus a set of components, all set up the same way in Figma and in the code.',
+          'My old portfolio was a Squarespace template. It looked fine, but every change was a fight, and it didn’t show how I work now. So I designed a new one in Figma and built it with AI tools speeding up the busywork. This page is the system behind it and the workflow that got it live.',
         ],
       },
     ],
     [
       {
         type: 'section',
-        kicker: '01 · Structure',
+        kicker: '01 · Workflow',
+        title: 'Figma first, code second',
+        body: [
+          'Every page is designed in Figma first, then reviewed before any code. AI tools sped up the slow parts: keeping tokens and components in sync between Figma and code, and checking every page at four screen sizes before anything goes live. The home page loads in about 133 KB.',
+        ],
+      },
+      {
+        type: 'steps',
+        steps: ['Design in Figma', 'My review', 'Tokens + components', 'Code', 'Check 4 sizes', 'Preview, then live'],
+        caption: 'The same loop for every page, from the home page to this one.',
+      },
+      {
+        type: 'split',
+        cards: [
+          { title: 'Me', body: 'All of the design: layout, type, color, every token and component, all the copy, and the call on what ships.' },
+          { title: 'AI tools', body: 'A way to move faster. They helped turn tokens and components into code with matching names, and ran the checks.' },
+          { title: 'Both of us', body: 'QA at 1440, 1024, 768 and 390 wide. It finds the bugs, I decide what counts as one.' },
+        ],
+      },
+    ],
+    [
+      {
+        type: 'section',
+        kicker: '02 · Structure',
         title: 'Two layers of color',
         body: [
           'Primitives are the raw values, like neutral/900. Roles are what the rest of the site uses, like color/text/primary. Components only ever use roles, so changing a color is one edit, not a hunt through every page.',
@@ -49,7 +72,7 @@ export const portfolioSystem: CaseStudy = {
     [
       {
         type: 'section',
-        kicker: '02 · Decisions',
+        kicker: '03 · Decisions',
         title: 'Every token has a reason',
         body: [
           'I kept a short reason next to every choice, and most of them come down to contrast. If a color can’t pass AA where it’s used, it doesn’t go there. Even when it’s the logo color.',
@@ -60,7 +83,7 @@ export const portfolioSystem: CaseStudy = {
     [
       {
         type: 'section',
-        kicker: '03 · Components',
+        kicker: '04 · Components',
         title: 'Built once, used everywhere',
         body: [
           'Each component has its states and sizes built in, so a page is just parts snapped together. The home cards, the case study sections and the video grid all come from the same set. Try it: the controls below switch the real Button.',
@@ -71,10 +94,10 @@ export const portfolioSystem: CaseStudy = {
     [
       {
         type: 'section',
-        kicker: '04 · Figma to code',
+        kicker: '05 · Figma to code',
         title: 'Same names on both sides',
         body: [
-          'Every variable in Figma has a CSS variable with the same name, and every component has a matching file. When I build a page with Claude Code there’s nothing to translate, so the design file and the live site stay in sync.',
+          'Every variable in Figma has a CSS variable with the same name, and every component has a matching file. So when a page goes from Figma to code there’s nothing to translate, and the design file and the live site stay in sync.',
         ],
       },
       {
@@ -107,10 +130,10 @@ export const portfolioSystem: CaseStudy = {
     [
       {
         type: 'section',
-        kicker: '05 · Where it stands',
+        kicker: '06 · Where it stands',
         title: 'What’s next',
         body: [
-          'The site has a Motion tab now, so motion is next: shared durations and easing as tokens, the same way color works. After that, dark mode. The color layer is already split into primitives and roles, so it’s mostly a second set of values.',
+          'Each new case study gets designed in Figma first, then built. Next on the list is motion tokens, so animation follows the same rules as color and spacing. After that, dark mode. The color layer is already split into primitives and roles, so it’s mostly a second set of values.',
         ],
       },
     ],

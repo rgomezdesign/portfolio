@@ -14,7 +14,15 @@ export type Block =
   | { type: 'browser'; shot: Screen; url?: string; phone?: Screen; caption?: string }
   | { type: 'resize-demo'; caption: string; url?: string; shots: { desktop: Screen; tablet: Screen; mobile: Screen } }
   // Process images in a tinted panel (moodboards, studies, renders)
-  | { type: 'gallery'; images: Screen[]; caption: string; layout?: 'single' | 'row' }
+  // single = one image; row = tall studies side by side; stack = wide images on top of each other;
+  // grid = two per row (one on phones); pair = a phone capture next to a wide video frame
+  | { type: 'gallery'; images: Screen[]; caption: string; layout?: 'single' | 'row' | 'stack' | 'grid' | 'pair' }
+  // A process as numbered steps (wraps on small screens)
+  | { type: 'steps'; steps: string[]; caption: string }
+  // Who did what: a row of short cards (stacks on phones)
+  | { type: 'split'; cards: { title: string; body: string }[] }
+  // The nutu feature video series: player + all videos (data in site.ts motionSeries)
+  | { type: 'series' }
   // Drag to compare two aligned images (e.g. wireframe vs final)
   | { type: 'compare'; before: Screen & { label: string }; after: Screen & { label: string }; caption: string; size?: 'wide' | 'phone' }
   // tend: a working recreation of the chat box ("Emma paid $60 cash" → confirm → saved)
@@ -36,7 +44,7 @@ export type Cover =
   | { kind: 'browser'; shot: Screen; url?: string; phone?: Screen }
   // Design system pages: a board of the real components, or a single image
   | { kind: 'parts'; caption: string }
-  | { kind: 'image'; shot: Screen; caption: string };
+  | { kind: 'image'; shot: Screen; caption: string; wide?: boolean };
 
 export type CaseStudy = {
   slug: string;

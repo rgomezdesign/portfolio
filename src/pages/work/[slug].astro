@@ -21,20 +21,22 @@ import LiveSite from '../../components/LiveSite.astro';
 import ChatDemo from '../../components/ChatDemo.astro';
 import SystemParts from '../../components/SystemParts.astro';
 import SystemFigure from '../../components/SystemFigure.astro';
-import { projects, systems } from '../../data/site';
+import CaseSteps from '../../components/CaseSteps.astro';
+import CaseSplit from '../../components/CaseSplit.astro';
+import MotionSeries from '../../components/MotionSeries.astro';
+import { projects, motionSeries } from '../../data/site';
 import { caseStudies } from '../../data/cases';
 
 // Mirrors the Figma case study template ("nutu · Desktop 1440" / "nutu · Mobile 390").
 // Projects without a written case study yet fall back to a short placeholder.
 export function getStaticPaths() {
-  return [...projects, ...systems].map((project) => ({
+  return projects.map((project) => ({
     params: { slug: project.slug },
-    props: { project, isSystem: systems.includes(project) },
+    props: { project },
   }));
 }
-const { project, isSystem } = Astro.props;
-// System pages go back to the Systems tab on the home page
-const backHref = isSystem ? '/#systems' : '/#work';
+const { project } = Astro.props;
+const backHref = '/#work';
 const study = caseStudies[project.slug];
 const year = new Date().getFullYear();
 ---
@@ -73,7 +75,7 @@ const year = new Date().getFullYear();
           ) : study.cover.kind === 'parts' ? (
             <SystemParts caption={study.cover.caption} tint={project.tint} />
           ) : study.cover.kind === 'image' ? (
-            <CaseGallery images={[study.cover.shot]} caption={study.cover.caption} tint={project.tint} layout="portrait" />
+            <CaseGallery images={[study.cover.shot]} caption={study.cover.caption} tint={project.tint} layout={study.cover.wide ? 'single' : 'portrait'} />
           ) : (
             <CaseBrowser shot={study.cover.shot} url={study.cover.url} phone={study.cover.phone} tint={project.tint} size="cover" eager />
           )}
@@ -102,6 +104,12 @@ const year = new Date().getFullYear();
                 <LiveSite src={block.src} url={block.url} caption={block.caption} hint={block.hint} title={block.title} tint={project.tint} />
               ) : block.type === 'token-layers' || block.type === 'decisions' || block.type === 'playground' || block.type === 'name-map' || block.type === 'contrast' || block.type === 'stats' || block.type === 'strip' ? (
                 <SystemFigure block={block} tint={project.tint} />
+              ) : block.type === 'steps' ? (
+                <CaseSteps steps={block.steps} caption={block.caption} tint={project.tint} />
+              ) : block.type === 'split' ? (
+                <CaseSplit cards={block.cards} tint={project.tint} />
+              ) : block.type === 'series' ? (
+                <MotionSeries {...motionSeries} />
               ) : block.type === 'balance-demo' ? (
                 <BalanceDemo caption={block.caption} screens={block.screens} tint={project.tint} />
               ) : (

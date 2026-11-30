@@ -1,6 +1,5 @@
 ---
 import Button from './Button.astro';
-import WorkTabs from './WorkTabs.astro';
 import Eyebrow from './Eyebrow.astro';
 import BackLink from './BackLink.astro';
 import ProjectCard from './ProjectCard.astro';
@@ -18,7 +17,6 @@ const palazzo = projects.find((p) => p.slug === 'palazzo-salon')!;
 <figure class="parts" data-reveal>
   <div class="parts__panel" style={`--tint:${tint}`} inert aria-hidden="true">
     <div class="parts__col">
-      <WorkTabs tabs={[{ id: 'product', label: 'Product', count: 5 }, { id: 'systems', label: 'Systems', count: 2 }, { id: 'motion', label: 'Motion', count: 9 }]} active="systems" />
       <div class="parts__row">
         <Button href="#">View work</Button>
         <Button href="#" variant="secondary" icon="external">Resume</Button>

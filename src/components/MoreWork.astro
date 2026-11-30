@@ -22,9 +22,13 @@ const others = projects.filter((p) => p.slug !== current);
           <span class="row__thumb" style={`--tint:${p.tint}`}>
             {p.media.kind === 'browser' ? (
               <Image src={p.media.image} alt="" widths={[112, 224]} sizes="112px" class="row__img" />
+            ) : p.media.kind === 'video' ? (
+              <Image src={p.media.poster} alt="" widths={[112, 224]} sizes="112px" class="row__img" />
             ) : p.media.kind === 'phones' ? (
               <Image src={p.media.screens[1]} alt="" widths={[64, 128]} sizes="40px" class="row__img row__img--phone" />
-            ) : null}
+            ) : (
+              <span class="row__aa" aria-hidden="true">Aa</span>
+            )}
           </span>
           <span class="row__text">
             <span class="t-label-strong">{p.title}</span>
@@ -89,6 +93,15 @@ const others = projects.filter((p) => p.slug !== current);
     object-fit: cover;
     object-position: top;
     transition: transform var(--duration-slow) var(--ease-out);
+  }
+  .row__aa {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--color-text-primary);
   }
   .row__img--phone {
     width: 40px;

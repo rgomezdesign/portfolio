@@ -17,6 +17,8 @@ import desktopClient from '../../assets/work/tend/desktop-client.png';
 import tabletClient from '../../assets/work/tend/tablet-client.png';
 import directions from '../../assets/work/tend/directions-crop.png';
 import brand from '../../assets/work/tend/brand-combo.png';
+import petrol from '../../assets/work/tend-system/petrol-steps.png';
+import lightDark from '../../assets/work/tend-system/light-dark.png';
 
 export const tend: CaseStudy = {
   slug: 'tend',
@@ -159,7 +161,63 @@ export const tend: CaseStudy = {
     [
       {
         type: 'section',
-        kicker: '06 · Phone & desktop',
+        kicker: '06 · Design system',
+        title: 'Brighter, until it broke',
+        body: [
+          'Before drawing real screens, I set up color, type, spacing and the core parts, so dozens of screens later everything still matches.',
+          'I picked petrol, then pushed it brighter one step at a time. The limit was readability: white text on a button needs 4.5:1. P4 and P5 looked great but failed, so I stopped at P2 (#08739A), the brightest step where petrol text on its own light tint still passes too.',
+        ],
+      },
+      {
+        type: 'strip',
+        caption: 'Same hue, brighter from left to right. P4 and P5 fail white text, so P2 won.',
+        image: {
+          src: petrol,
+          alt: 'Six petrol swatches from Original to P5, each with a Mark paid button. Original to P3 pass white text (7.6, 6.13, 5.34, 4.91); P4 and P5 are too light (4.33, 3.72).',
+        },
+      },
+      {
+        type: 'section',
+        title: 'Same tokens, second mode',
+        body: [
+          'Every color in tend has a light and a dark value, so switching modes never breaks a screen. I checked every key pair in both. One failed: the green Paid text in light mode was 4.3:1, so it moved to a darker green.',
+        ],
+      },
+      {
+        type: 'contrast',
+        caption: 'Contrast for the key pairs in both modes. Every one needs 4.5:1.',
+        image: { src: lightDark, alt: 'The tend Today screen in light and dark mode, side by side' },
+        rows: [
+          ['Main text', '17.7', '17.5'],
+          ['White on petrol button', '5.3', '5.3'],
+          ['Petrol text', '5.3', '9.2'],
+          ['Paid', '5.8', '8.3'],
+          ['Owes', '5.5', '8.5'],
+          ['Overdue', '5.1', '6.9'],
+        ],
+      },
+      {
+        type: 'section',
+        title: 'Parts for a busy day',
+        body: [
+          'Buttons, status pills, client and appointment rows, the chat bar and the tab bar. Each one is built from tokens only, so it works in both modes without a second version. The button alone has 24 versions across style, size and state.',
+        ],
+      },
+      {
+        type: 'stats',
+        caption: 'Part of the component set, all bound to the same tokens.',
+        stats: [
+          { value: '35', label: 'color tokens' },
+          { value: '2', label: 'modes, light and dark' },
+          { value: '24', label: 'button versions' },
+        ],
+        parts: ['Button', 'Status Pill', 'Avatar', 'Client Row', 'Appointment Row', 'Text Input', 'Chat Bar', 'Confirmation Card', 'Tab Bar', 'Toast', 'Chip', 'Segmented Control', 'Calendar Event', 'Transaction Row', 'List Row', 'Card'],
+      },
+    ],
+    [
+      {
+        type: 'section',
+        kicker: '07 · Phone & desktop',
         title: 'One app, two sizes',
         body: [
           'It’s a web app, so it has to feel right on a phone and on a laptop. On a phone, the chat box and the tabs share one floating bar at the bottom, so typing is always one tap away. The active tab shows its name, the rest are just icons.',
@@ -188,18 +246,33 @@ export const tend: CaseStudy = {
     [
       {
         type: 'section',
-        kicker: '07 · Build',
+        kicker: '08 · Build',
         title: 'From Figma to a working prototype',
         body: [
           'Everything started in Figma: color, spacing and type as variables, light and dark modes, and about 35 components. Then I built a working prototype with AI tools like Claude Code, filled with sample data, so people can actually tap through it instead of looking at pictures.',
           'For now the chat box runs on simple rules, not AI. That’s enough to test the idea before paying for the real thing.',
         ],
       },
+      {
+        type: 'name-map',
+        caption: 'Same names in Figma and the prototype. Dark mode is just a second set of values for those names.',
+        tables: [
+          {
+            title: 'Tokens',
+            rows: [
+              ['color/bg/brand', 'var(--color-bg-brand)'],
+              ['color/text/paid', 'var(--color-text-paid)'],
+              ['color/bg/elevated', 'var(--color-bg-elevated)'],
+              ['color/border/focus', 'var(--color-border-focus)'],
+            ],
+          },
+        ],
+      },
     ],
     [
       {
         type: 'section',
-        kicker: '08 · Where it stands',
+        kicker: '09 · Where it stands',
         title: 'What’s next',
         body: [
           'tend isn’t done. Next up is putting the prototype in front of real tutors, teachers and mobile workers, and finding out where I guessed wrong. After that comes a real backend, donations, and a beta.',
@@ -210,7 +283,7 @@ export const tend: CaseStudy = {
     [
       {
         type: 'section',
-        kicker: '09 · Reflection',
+        kicker: '10 · Reflection',
         title: 'What I’m learning',
         body: [
           'Being the designer and the client at the same time is weird. Nobody tells you no. So I wrote every decision down with the reason next to it, 68 of them so far, and held myself to them.',

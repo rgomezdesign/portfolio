@@ -30,6 +30,13 @@ const { slug, title, summary, meta, tint, media } = project;
             loading={index < 2 ? 'eager' : 'lazy'}
           />
         </div>
+      ) : media.kind === 'video' ? (
+        <div class="video">
+          <Image src={media.poster} alt={media.alt} widths={[560, 840, 1120]} sizes="(max-width: 767px) 80vw, (max-width: 1023px) 40vw, 480px" class="video__poster" loading={index < 2 ? 'eager' : 'lazy'} />
+          <span class="video__play" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 32 32"><path d="M11 7.5v17a1.2 1.2 0 0 0 1.8 1l13.6-8.5a1.2 1.2 0 0 0 0-2L12.8 6.5A1.2 1.2 0 0 0 11 7.5Z" fill="currentColor"/></svg>
+          </span>
+        </div>
       ) : media.kind === 'specimen' ? (
         <div class="specimen" role="img" aria-label={media.alt}><SystemSpecimen system={media.system} /></div>
       ) : (
@@ -78,7 +85,8 @@ const { slug, title, summary, meta, tint, media } = project;
   }
 
   .browser,
-  .phones {
+  .phones,
+  .video {
     transition:
       transform 520ms var(--ease-out),
       box-shadow 520ms var(--ease-out);
@@ -86,7 +94,9 @@ const { slug, title, summary, meta, tint, media } = project;
   .card:hover .browser,
   .card:focus-visible .browser,
   .card:hover .phones,
-  .card:focus-visible .phones {
+  .card:focus-visible .phones,
+  .card:hover .video,
+  .card:focus-visible .video {
     transform: translateY(-8px);
   }
 
@@ -123,6 +133,40 @@ const { slug, title, summary, meta, tint, media } = project;
     aspect-ratio: 560 / 334;
     object-fit: cover;
     object-position: top;
+  }
+
+  /* Video poster (Media/Video · nutu): centered 16:9 thumbnail with a play badge */
+  .video {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0 8cqw;
+  }
+  .video__poster {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-media);
+  }
+  .video__play {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
+    background: var(--color-text-primary);
+    color: var(--color-bg-page);
+    opacity: 0.9;
+  }
+  @media (max-width: 767px) {
+    .video__play {
+      width: 44px;
+      height: 44px;
+    }
   }
 
   /* nutu phones — real screens from the case study */

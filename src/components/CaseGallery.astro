@@ -6,7 +6,7 @@ interface Props {
   images: Screen[];
   caption: string;
   tint: string;
-  layout?: 'single' | 'row' | 'portrait';
+  layout?: 'single' | 'row' | 'portrait' | 'stack' | 'grid' | 'pair';
 }
 const { images, caption, tint, layout = 'single' } = Astro.props;
 ---
@@ -14,7 +14,7 @@ const { images, caption, tint, layout = 'single' } = Astro.props;
   <div class="gallery__panel" style={`--tint:${tint}`}>
     {images.map((img, i) => (
       <div class="gallery__item" style={`--i:${i}`}>
-        <Image src={img.src} alt={img.alt} widths={layout === 'row' ? [240, 480] : [800, 1200, 1800]} sizes={layout === 'row' ? '(max-width: 767px) 40vw, 200px' : layout === 'portrait' ? '(max-width: 767px) 88vw, 540px' : '(max-width: 767px) 92vw, 1040px'} class="gallery__img" loading="lazy" />
+        <Image src={img.src} alt={img.alt} widths={layout === 'row' ? [240, 480] : layout === 'grid' || layout === 'pair' ? [480, 800, 1200] : [800, 1200, 1800]} sizes={layout === 'row' ? '(max-width: 767px) 40vw, 200px' : layout === 'portrait' ? '(max-width: 767px) 88vw, 540px' : layout === 'grid' ? '(max-width: 767px) 88vw, 520px' : layout === 'pair' ? (i === 0 ? '(max-width: 767px) 60vw, 300px' : '(max-width: 767px) 88vw, 640px') : '(max-width: 767px) 92vw, 1040px'} class="gallery__img" loading="lazy" />
       </div>
     ))}
   </div>
@@ -48,6 +48,32 @@ const { images, caption, tint, layout = 'single' } = Astro.props;
   /* A tall board (e.g. light + dark components): keep it a readable size */
   .gallery--portrait .gallery__item {
     width: min(100%, 540px);
+  }
+  /* Wide images on top of each other (e.g. a kit board + a strip of characters) */
+  .gallery--stack .gallery__panel {
+    flex-direction: column;
+    align-items: center;
+  }
+  .gallery--stack .gallery__item {
+    width: min(100%, 1040px);
+  }
+  /* Two per row, one per row on phones */
+  .gallery--grid .gallery__panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-16);
+  }
+  /* A phone capture next to a wide video frame; they stack when there isn't room */
+  .gallery--pair .gallery__panel {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-40);
+  }
+  .gallery--pair .gallery__item:first-child {
+    flex: 0 1 300px;
+  }
+  .gallery--pair .gallery__item:last-child {
+    flex: 0 1 640px;
   }
   .gallery__img {
     display: block;
@@ -94,6 +120,19 @@ const { images, caption, tint, layout = 'single' } = Astro.props;
     .gallery--row .gallery__item {
       flex: 0 0 38%;
       scroll-snap-align: start;
+    }
+    .gallery--grid .gallery__panel {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-12);
+    }
+    .gallery--pair .gallery__panel {
+      gap: var(--space-16);
+    }
+    .gallery--pair .gallery__item:first-child {
+      flex-basis: 64%;
+    }
+    .gallery--pair .gallery__item:last-child {
+      flex-basis: 100%;
     }
   }
 </style>
