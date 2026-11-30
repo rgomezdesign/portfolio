@@ -140,9 +140,9 @@ export const motionSeries = {
 
 export const about = [
   'I’m a product designer who loves the details that make an interface feel intuitive, polished, and grounded in what people actually need.',
-  'I’ve designed for web and mobile, working closely with developers and cross-functional teams. Some of my favorite work happens in that space between design and engineering, where good ideas get sharper.',
-  'Lately I’ve been using AI tools like Claude Code to turn my designs into working prototypes and sites, so I can test ideas for real instead of just describing them. That’s the kind of designer I want to keep growing into, someone who can take an idea from a sketch to something people can actually use.',
-  'Outside of that, I love exploring 3D and animation, and finding ways to bring them into the things I make.',
+  'I’ve designed for web and mobile, working closely with developers and cross-functional teams. Some of my favorite work happens in that space between design and technology, where good ideas get sharper.',
+  'I’m always curious about new tools, especially AI. I use tools like Claude Code to turn my designs into working prototypes and sites, and to build workflows that take the busywork off my plate, so I can spend more time on the ideas and the craft. That’s the kind of designer I want to keep growing into, someone who can take an idea from a sketch to something people can actually use.',
+  'I also love exploring 3D and animation, and finding ways to bring them into the things I make.',
 ];
 
 export const experience = [
