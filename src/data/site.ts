@@ -29,7 +29,7 @@ export const site = {
 
 export const hero = {
   title: 'Designing thoughtful digital experiences.',
-  lead: 'Through UI/UX, motion, and modern workflows that take ideas from first sketch to something real.',
+  lead: 'Through UI/UX, motion, and AI-assisted workflows that take ideas from first sketch to something real.',
 };
 
 // Home "Selected work" layout. 'featured' = first project full width, the rest in two columns.
