@@ -16,7 +16,7 @@ export const nutuFeatureVideos: CaseStudy = {
   slug: 'nutu-feature-videos',
   eyebrow: 'Motion & AI workflow · Willow Laboratories',
   title: 'nutu feature videos',
-  lead: 'Seven app videos in one week, for a brand-new look with no animation team. I designed the workflow behind them: a shared library, a way to check every flow against the real app, a fast review loop and a finishing pipeline. Tools handled the repetitive steps, so my time went to the motion and the story.',
+  lead: 'Seven app videos in one week, for a brand-new look with no animation team. I built a reusable, AI-assisted workflow behind them: a shared library, a way to check every flow against the real app, a fast review loop and a finishing pipeline. Tools handled the repetitive steps, so my time went to the motion and the story.',
   meta: [
     { label: 'Role', value: 'Designer, writer, animator' },
     { label: 'Team', value: 'Me, plus product reviewers' },
@@ -151,7 +151,10 @@ export const nutuFeatureVideos: CaseStudy = {
         type: 'section',
         kicker: '07 · Results',
         title: 'What shipped',
-        body: ['All seven videos are live on YouTube. The library and the finishing pipeline are still there, so the next video starts halfway done.'],
+        body: [
+          'All seven videos are live on YouTube, and the workflow behind them is built to be reused. When the app gets a new build, I install it on the phone and check the app’s code for what changed, update the affected screens in the library once, and every video that uses them picks up the change. Then the same finishing pipeline runs again.',
+          'So the next video, or the next app update, starts halfway done.',
+        ],
       },
       { type: 'series' },
     ],
