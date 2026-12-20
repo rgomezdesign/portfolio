@@ -53,14 +53,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: 'nutu-feature-videos',
-    title: 'nutu feature videos',
-    summary: 'Seven app videos in one week, with a workflow I designed',
-    meta: ['Motion', 'AI workflow', '2026'],
-    tint: 'var(--color-project-nutu-motion)',
-    media: { kind: 'video', poster: feature01, alt: 'Meet nutu, the first video in the series, with a play button' },
-  },
-  {
     slug: 'tend',
     title: 'tend',
     summary: "An AI assistant for solo workers: type what happened, check it, and it's saved",
@@ -71,7 +63,16 @@ export const projects: Project[] = [
       screens: [tendToday, tendChat, tendClient],
       alt: 'Three tend screens: Today with who owes you, the chat box confirming a payment, and a client page',
     },
-  },  {
+  },
+  {
+    slug: 'nutu-feature-videos',
+    title: 'nutu feature videos',
+    summary: 'Seven app videos in one week, with a workflow I designed',
+    meta: ['Motion', 'AI workflow', '2026'],
+    tint: 'var(--color-project-nutu-motion)',
+    media: { kind: 'video', poster: feature01, alt: 'Meet nutu, the first video in the series, with a play button' },
+  },
+  {
     slug: 'nutu',
     title: 'nutu',
     summary: 'Helping a nutrition app grow into a metabolic health platform',
