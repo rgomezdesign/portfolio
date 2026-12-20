@@ -36,6 +36,8 @@ export type Block =
   | { type: 'name-map'; caption: string; tables: { title: string; rows: [string, string][] }[] }
   | { type: 'contrast'; caption: string; image: Screen; rows: [string, string, string][] }
   | { type: 'stats'; caption: string; stats: { value: string; label: string }[]; parts: string[] }
+  // tend: a small score table (test set, rules vs. AI)
+  | { type: 'scores'; caption: string; head: [string, string, string]; rows: [string, string, string][] }
   // A wide image that scrolls sideways on phones instead of shrinking
   | { type: 'strip'; caption: string; image: Screen };
 

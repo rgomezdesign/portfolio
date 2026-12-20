@@ -4,7 +4,7 @@ import Button from './Button.astro';
 import type { Block } from '../data/cases/types';
 // Figures for the design system case studies (Figma "Portfolio system" / "tend system").
 // One component, one tinted panel style, several layouts picked by block type.
-type SystemBlock = Extract<Block, { type: 'token-layers' | 'decisions' | 'playground' | 'name-map' | 'contrast' | 'stats' | 'strip' }>;
+type SystemBlock = Extract<Block, { type: 'token-layers' | 'decisions' | 'playground' | 'name-map' | 'contrast' | 'stats' | 'strip' | 'scores' }>;
 interface Props {
   block: SystemBlock;
   tint: string;
@@ -133,6 +133,17 @@ const { block, tint } = Astro.props;
           </tbody>
         </table></div>
       </div>
+    )}
+
+    {block.type === 'scores' && (
+      <div class="tablewrap scores"><table class="scores__table">
+        <thead><tr>{block.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {block.rows.map(([name, a, b]) => (
+            <tr><th scope="row" class="t-body">{name}</th><td class="t-h2 scores__muted">{a}</td><td class="t-h2">{b}</td></tr>
+          ))}
+        </tbody>
+      </table></div>
     )}
 
     {block.type === 'stats' && (
@@ -470,6 +481,29 @@ const { block, tint } = Astro.props;
     text-align: right;
   }
 
+  /* Scores (rules vs. AI) */
+  .scores {
+    width: 100%;
+    max-width: 840px;
+    justify-self: center;
+  }
+  .scores__table tbody th {
+    padding-block: var(--space-20);
+    border-top: 1px solid var(--color-border-default);
+    color: var(--color-text-secondary);
+    font-weight: 400;
+  }
+  .scores__table td {
+    width: 22%;
+    padding-block: var(--space-20);
+  }
+  .scores__table th + th {
+    width: 22%;
+  }
+  .scores__muted {
+    color: var(--color-text-secondary);
+  }
+
   /* Stats */
   .stats {
     display: grid;
@@ -608,6 +642,22 @@ const { block, tint } = Astro.props;
       width: auto;
       padding: 0;
       border: 0;
+    }
+    .scores,
+    .sys--scores .tablewrap {
+      padding: 0;
+    }
+    .scores__table td,
+    .scores__table th + th {
+      width: 76px;
+      text-align: right;
+    }
+    .scores__table td {
+      font-size: var(--type-label-size);
+      font-weight: 600;
+    }
+    .scores__table tbody th {
+      padding-right: var(--space-12);
     }
     .stats__row {
       grid-template-columns: repeat(3, minmax(0, 1fr));

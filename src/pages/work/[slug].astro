@@ -102,7 +102,7 @@ const year = new Date().getFullYear();
                 <ChatDemo statement={block.statement} support={block.support} tint={project.tint} />
               ) : block.type === 'live' ? (
                 <LiveSite src={block.src} url={block.url} caption={block.caption} hint={block.hint} title={block.title} tint={project.tint} />
-              ) : block.type === 'token-layers' || block.type === 'decisions' || block.type === 'playground' || block.type === 'name-map' || block.type === 'contrast' || block.type === 'stats' || block.type === 'strip' ? (
+              ) : block.type === 'token-layers' || block.type === 'decisions' || block.type === 'playground' || block.type === 'name-map' || block.type === 'contrast' || block.type === 'stats' || block.type === 'strip' || block.type === 'scores' ? (
                 <SystemFigure block={block} tint={project.tint} />
               ) : block.type === 'steps' ? (
                 <CaseSteps steps={block.steps} caption={block.caption} tint={project.tint} />

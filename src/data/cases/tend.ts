@@ -17,19 +17,25 @@ import desktopClient from '../../assets/work/tend/desktop-client.png';
 import tabletClient from '../../assets/work/tend/tablet-client.png';
 import directions from '../../assets/work/tend/directions-crop.png';
 import brand from '../../assets/work/tend/brand-combo.png';
+import aiThinking from '../../assets/work/tend/ai-thinking.png';
+import aiThinkingDark from '../../assets/work/tend/ai-thinking-dark.png';
+import aiAskAmount from '../../assets/work/tend/ai-ask-amount.png';
+import aiDidntCatch from '../../assets/work/tend/ai-didnt-catch.png';
+import aiAddManually from '../../assets/work/tend/ai-add-manually.png';
+import aiTwoThings from '../../assets/work/tend/ai-two-things.png';
 import petrol from '../../assets/work/tend-system/petrol-steps.png';
 import lightDark from '../../assets/work/tend-system/light-dark.png';
 
 export const tend: CaseStudy = {
   slug: 'tend',
-  eyebrow: 'Product design · My own product',
+  eyebrow: 'AI product design, my own product',
   status: 'In progress',
   title: 'tend',
-  lead: 'A simple app for teachers, tutors and other solo workers to keep clients, appointments and payments in one place. My own product, taken from an idea to a working prototype.',
+  lead: "An AI assistant for tutors, teachers and other solo workers. You type what happened, the way you'd text a friend, and tend turns it into clients, appointments and payments. You check it before anything is saved.",
   meta: [
     { label: 'Role', value: 'Designer, solo' },
-    { label: 'Type', value: 'My own product, in progress' },
-    { label: 'Tools', value: 'Figma, Claude Code' },
+    { label: 'Type', value: 'AI product, in progress' },
+    { label: 'Tools', value: 'Figma, Claude Code, Claude API' },
     { label: 'Year', value: '2026' },
   ],
   cover: {
@@ -48,7 +54,7 @@ export const tend: CaseStudy = {
         title: 'The problem',
         body: [
           'If you teach piano, tutor math or detail cars, you’re running a tiny business by yourself. Clients live in your phone, the schedule lives in a calendar (or your head), and who paid lives in Venmo, a notes app, or nowhere.',
-          'The apps made for this are usually built for bigger businesses: lots of features and a monthly fee that keeps going up. I wanted something simpler. Who’s coming today, who owes me, and a little help at tax time.',
+          "The apps made for this are built for bigger businesses: lots of forms and a monthly fee that keeps going up. tend takes a different approach. You type what happened, the way you'd text a friend, and AI turns it into the record. You check it, then it's saved.",
         ],
       },
       {
@@ -64,7 +70,7 @@ export const tend: CaseStudy = {
     [
       {
         type: 'section',
-        kicker: '01 · Research',
+        kicker: '01 Research',
         title: 'Listening before I had anyone to ask',
         body: [
           'I didn’t have a list of people to interview, so I started with what people were already saying online: forums and reviews from tutors, teachers and mobile workers. Two things kept coming up. The tools get pricier and more complicated every year, and getting paid is the hard part. Late payments, prepaid packages, last-minute cancellations.',
@@ -75,7 +81,118 @@ export const tend: CaseStudy = {
     [
       {
         type: 'section',
-        kicker: '02 · Scope',
+        kicker: '02 The idea',
+        title: 'Just tell it',
+        body: [
+          'This is the heart of tend. Instead of filling out forms, you type what happened, like "Emma paid $60 cash." tend figures out who, how much and how, and shows you a card before anything is saved.',
+          "If there are two Emmas, it asks. If you change your mind, there's Undo. Voice can come later: the card works the same either way.",
+        ],
+      },
+      {
+        type: 'chat-demo',
+        statement: 'Nothing saves until you say so.',
+        support: 'The card says back what tend understood, in plain words. One tap to save, one tap to fix.',
+      },
+    ],
+    [
+      {
+        type: 'section',
+        kicker: '03 Making it understand',
+        title: 'Rules vs. AI, measured',
+        body: [
+          'People don\'t type like a form. They write "marcus pd me 60 cahs", skip apostrophes, mix Spanish and English, and write numbers as words.',
+          "My first version read messages with simple rules. Before paying for AI, I measured both. I wrote test sets: 47 everyday phrases, then 39 messy ones that copy my own phone typing, with a third kept hidden while I tuned so the score stays fair. They're simulated for now; real phrases come with the beta.",
+          'The smallest, fastest Claude model was enough: about $0.0003 a message and under a second. The answer always comes back in a fixed shape, the key stays on the server, and if the AI is down the rules take over.',
+        ],
+      },
+      {
+        type: 'scores',
+        head: ['Test phrases', 'Basic rules', 'Claude (AI)'],
+        rows: [
+          ['Everyday, 47 phrases', '70%', '100%'],
+          ['Messy phone typing, 39 phrases', '44%', '100%'],
+        ],
+        caption: 'Simulated test phrases, scored the same way for both. Claude got 98% on its first run and 100% after one category rule.',
+      },
+    ],
+    [
+      {
+        type: 'section',
+        kicker: '04 Trust',
+        title: 'Never guess money',
+        body: [
+          'Nothing is saved until you see what tend understood and tap Save. When something\'s missing, like the amount in "Marcus paid", tend asks instead of guessing.',
+          'It suggests the usual price and what\'s owed as chips, but it never fills in money by itself. A wrong payment costs more than one extra tap.',
+        ],
+      },
+      {
+        type: 'screens',
+        screens: [
+          { src: chatConfirm, alt: 'After typing "Emma paid $60 cash", a card shows what tend understood, with Edit and Save' },
+          { src: aiAskAmount, alt: 'After typing "Marcus paid", tend asks for the amount, notes Marcus usually pays $60, and offers a $60 chip. Save stays off until there is an amount.' },
+        ],
+        caption: 'Check before saving, and ask when the amount is missing.',
+      },
+    ],
+    [
+      {
+        type: 'section',
+        kicker: '05 Waiting',
+        title: "Show it's working where you're looking",
+        body: [
+          'When I tried it on my phone, the answers were right, but the only sign of work was a pulsing send button, and it was easy to miss.',
+          'So the feedback moved to where the answer appears: a skeleton of the card. It only shows after 300 ms, so quick answers never flicker, and after 4 seconds it says "Still working...". With reduced motion on, the shimmer stops.',
+        ],
+      },
+      {
+        type: 'screens',
+        screens: [
+          { src: aiThinking, alt: 'The thinking state: a gray skeleton of the card above the chat box while tend reads the message' },
+          { src: aiThinkingDark, alt: 'The same thinking state in dark mode' },
+        ],
+        caption: 'The thinking state in light and dark. The skeleton matches the real card, so nothing jumps.',
+      },
+    ],
+    [
+      {
+        type: 'section',
+        kicker: "06 When the AI can't help",
+        title: 'Never a dead end',
+        body: [
+          "If the AI can't be reached, tend falls back to the basic rules and says why. If neither one understands, it shows example phrases you can tap, plus a way to add it by hand. You're never stuck.",
+        ],
+      },
+      {
+        type: 'screens',
+        screens: [
+          { src: aiDidntCatch, alt: "tend didn't catch that: three example phrases to tap, plus Add manually and Edit message" },
+          { src: aiAddManually, alt: 'Add manually: a short list to record a payment, book an appointment, add a client, or add an expense or mileage' },
+        ],
+        caption: "Didn't catch that, and the Add manually list.",
+      },
+    ],
+    [
+      {
+        type: 'section',
+        kicker: '07 Edge cases',
+        title: 'Two things at once',
+        body: [
+          'People write "emma and jake both paid 60". That\'s two records. tend lists them as a short checklist, "2 things to save". Each one opens its own card to check, and the list counts down as you go.',
+          'My first draft said "One at a time for now". I cut it: it pointed at a limit instead of helping.',
+        ],
+      },
+      {
+        type: 'screens',
+        screens: [
+          { src: aiTwoThings, alt: 'After "emma and jake both paid 60", tend shows 2 things to save, with Emma paid $60 and Jake paid $60 to tap one by one' },
+        ],
+        caption: 'One message, two payments, checked one by one.',
+      },
+    ],
+    [
+      {
+        type: 'section',
+        kicker: '08 Scope',
         title: 'Small on purpose',
         body: [
           'A few early calls shaped everything after. It’s a web app you add to your home screen, so no app stores. It’s free, kept running by donations, because nobody here needs another monthly fee. And it’s in English and Spanish from day one.',
@@ -94,7 +211,7 @@ export const tend: CaseStudy = {
     [
       {
         type: 'section',
-        kicker: '03 · Wireframes',
+        kicker: '09 Wireframes',
         title: 'Start gray, then argue with it',
         body: [
           'I sketched the main flows in grayscale first: a client page, getting paid through the chat box, and the desktop view. No color, just layout and words.',
@@ -122,23 +239,7 @@ export const tend: CaseStudy = {
     [
       {
         type: 'section',
-        kicker: '04 · The chat box',
-        title: 'Just tell it',
-        body: [
-          'This is the part I’m most excited about. Instead of filling out forms, you type what happened, like “Emma paid $60 cash.” tend figures out who, how much and how, and shows you a card before anything is saved.',
-          'If there are two Emmas, it asks. If you change your mind, there’s Undo. I left voice out of version one to keep costs down, but the card works the same either way, so it can come later.',
-        ],
-      },
-      {
-        type: 'chat-demo',
-        statement: 'Nothing saves until you say so.',
-        support: 'The card says back what tend understood, in plain words. One tap to save, one tap to fix.',
-      },
-    ],
-    [
-      {
-        type: 'section',
-        kicker: '05 · Look & feel',
+        kicker: '10 Look and feel',
         title: 'Calm, not corporate',
         body: [
           'I tried three directions, then three colors. Green was out because it’s too close to money and to “paid.” Plain blue felt like every other app. I landed on petrol, a deep blue-teal, then pushed it a little brighter so it didn’t feel heavy. The font is Plus Jakarta Sans: friendly, but serious enough for money stuff.',
@@ -161,7 +262,7 @@ export const tend: CaseStudy = {
     [
       {
         type: 'section',
-        kicker: '06 · Design system',
+        kicker: '11 Design system',
         title: 'Brighter, until it broke',
         body: [
           'Before drawing real screens, I set up color, type, spacing and the core parts, so dozens of screens later everything still matches.',
@@ -217,7 +318,7 @@ export const tend: CaseStudy = {
     [
       {
         type: 'section',
-        kicker: '07 · Phone & desktop',
+        kicker: '12 Phone and desktop',
         title: 'One app, two sizes',
         body: [
           'It’s a web app, so it has to feel right on a phone and on a laptop. On a phone, the chat box and the tabs share one floating bar at the bottom, so typing is always one tap away. The active tab shows its name, the rest are just icons.',
@@ -246,11 +347,11 @@ export const tend: CaseStudy = {
     [
       {
         type: 'section',
-        kicker: '08 · Build',
+        kicker: '13 Build',
         title: 'From Figma to a working prototype',
         body: [
-          'Everything started in Figma: color, spacing and type as variables, light and dark modes, and about 35 components. Then I built a working prototype with AI tools like Claude Code, filled with sample data, so people can actually tap through it instead of looking at pictures.',
-          'For now the chat box runs on simple rules, not AI. That’s enough to test the idea before paying for the real thing.',
+          'Everything started in Figma: color, spacing and type as variables, light and dark modes, and about 35 components. Then I built a working prototype with Claude Code, filled with sample data, so people can tap through it instead of looking at pictures.',
+          'The chat box sends each message to Claude through a small server route, so the key never reaches the phone. The old rules stay as the backup. Every change gets scored against the test phrases before it ships.',
         ],
       },
       {
@@ -272,21 +373,21 @@ export const tend: CaseStudy = {
     [
       {
         type: 'section',
-        kicker: '09 · Where it stands',
+        kicker: '14 Where it stands',
         title: 'What’s next',
         body: [
-          'tend isn’t done. Next up is putting the prototype in front of real tutors, teachers and mobile workers, and finding out where I guessed wrong. After that comes a real backend, donations, and a beta.',
-          'I’ll keep updating this page as it goes.',
+          "tend isn't live yet. Before real people can use it, it needs accounts so data isn't stuck on one phone, sign-in with a monthly AI limit, offline support and a privacy page. Then a private beta with 3 to 5 tutors, teachers and mobile workers, to find out where I guessed wrong, including how they really type.",
+          "I'll keep updating this page as it goes.",
         ],
       },
     ],
     [
       {
         type: 'section',
-        kicker: '10 · Reflection',
+        kicker: '15 Reflection',
         title: 'What I’m learning',
         body: [
-          'Being the designer and the client at the same time is weird. Nobody tells you no. So I wrote every decision down with the reason next to it, 68 of them so far, and held myself to them.',
+          'Being the designer and the client at the same time is weird. Nobody tells you no. So I wrote every decision down with the reason next to it, 78 of them so far, and held myself to them. Measuring the AI did the same thing: the numbers told me when I was wrong.',
         ],
       },
     ],

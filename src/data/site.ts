@@ -63,8 +63,8 @@ export const projects: Project[] = [
   {
     slug: 'tend',
     title: 'tend',
-    summary: 'A simple app for solo workers to keep clients, appointments and payments in one place',
-    meta: ['Product design', 'My own product', 'In progress'],
+    summary: "An AI assistant for solo workers: type what happened, check it, and it's saved",
+    meta: ['AI product design', 'My own product', 'In progress'],
     tint: 'var(--color-project-tend)',
     media: {
       kind: 'phones',
