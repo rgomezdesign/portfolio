@@ -1,6 +1,8 @@
 import type { ImageMetadata } from 'astro';
 
-export type Screen = { src: ImageMetadata; alt: string };
+// video: an optional looping clip (path in /public); src is then its poster, shown before it
+// plays and instead of it with reduced motion
+export type Screen = { src: ImageMetadata; alt: string; video?: string };
 
 // Mirrors the Figma "Case Study" components: Case/Section, Case/Screen rows, Case/Callout.
 export type Block =

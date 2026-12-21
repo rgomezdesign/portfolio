@@ -23,6 +23,7 @@ import aiAskAmount from '../../assets/work/tend/ai-ask-amount.png';
 import aiDidntCatch from '../../assets/work/tend/ai-didnt-catch.png';
 import aiAddManually from '../../assets/work/tend/ai-add-manually.png';
 import aiTwoThings from '../../assets/work/tend/ai-two-things.png';
+import aiWalkthrough from '../../assets/work/tend/ai-walkthrough-poster.png';
 import petrol from '../../assets/work/tend-system/petrol-steps.png';
 import lightDark from '../../assets/work/tend-system/light-dark.png';
 
@@ -42,7 +43,11 @@ export const tend: CaseStudy = {
     kind: 'phones',
     screens: [
       { src: today, alt: 'tend’s Today screen: today’s schedule and who owes you, with the chat box and tabs at the bottom' },
-      { src: chatConfirm, alt: 'The chat box after typing “Emma paid $60 cash”: a card shows what tend understood, with Edit and Save' },
+      {
+        src: aiWalkthrough,
+        video: '/work/tend/ai-walkthrough.mp4',
+        alt: 'Animated walkthrough: typing “emma paid 60 cash”, a short thinking state, a card showing what tend understood, then Save, and $225 to collect drops to $165',
+      },
       { src: client, alt: 'A client page: Emma Lopez owes $60, with Send reminder and Mark paid, then her schedule' },
     ],
   },

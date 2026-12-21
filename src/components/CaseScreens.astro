@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { Screen } from '../data/cases/types';
 // Mirrors Figma "Case/Screen" instances in a tinted row. Scrolls sideways on mobile.
 interface Props {
@@ -11,12 +11,34 @@ interface Props {
 }
 const { screens, caption, tint, size = 'default', eager = false } = Astro.props;
 const sizes = size === 'cover' ? '(max-width: 767px) 220px, 300px' : '(max-width: 767px) 196px, 280px';
+// A screen with a video loops it muted; its image is the poster (also the reduced-motion view)
+const posters = await Promise.all(
+  screens.map((s) => (s.video ? getImage({ src: s.src, width: 600, format: 'webp' }) : null)),
+);
+const pause = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" class="toggle__pause"><rect x="3" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="8" y="2" width="3" height="10" rx="1" fill="currentColor"/></svg>';
+const play = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" class="toggle__play"><path d="M4 2.6v8.8a.8.8 0 0 0 1.2.7l7-4.4a.8.8 0 0 0 0-1.4l-7-4.4A.8.8 0 0 0 4 2.6Z" fill="currentColor"/></svg>';
 ---
 <figure class:list={['screens', `screens--${size}`]} data-reveal={eager ? undefined : ''}>
   <div class="screens__row" style={`--tint:${tint}`} tabindex={0} role="group" aria-label={caption ?? 'App screens'}>
     {screens.map((s, i) => (
       <div class:list={['screen', { enter: eager }]} style={`--i:${eager ? i + 5 : i}`}>
-        <Image src={s.src} alt={s.alt} widths={[300, 600]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} class="screen__img" />
+        {s.video ? (
+          <div class="screen__media" data-loop>
+            <video
+              class="screen__img screen__video"
+              src={s.video}
+              poster={posters[i]?.src}
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label={s.alt}
+            ></video>
+            <button type="button" class="toggle" data-toggle aria-label="Pause animation" set:html={pause + play} />
+          </div>
+        ) : (
+          <Image src={s.src} alt={s.alt} widths={[300, 600]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} class="screen__img" />
+        )}
       </div>
     ))}
   </div>
@@ -58,8 +80,58 @@ const sizes = size === 'cover' ? '(max-width: 767px) 220px, 300px' : '(max-width
   .screen__img {
     transition: transform 520ms var(--ease-out);
   }
-  .screen:hover .screen__img {
+  .screen:hover .screen__img:not(.screen__video),
+  .screen:hover .screen__media {
     transform: translateY(-6px);
+  }
+
+  /* Looping video screen: the pause button rides along with the lift */
+  .screen__media {
+    position: relative;
+    transition: transform 520ms var(--ease-out);
+  }
+  .screen__video {
+    object-fit: cover;
+    overflow: hidden;
+  }
+  /* 44px tap target, smaller visible circle in the screen's empty top corner */
+  .toggle {
+    position: absolute;
+    top: var(--space-8);
+    right: var(--space-8);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: none;
+    color: var(--color-text-primary);
+    cursor: pointer;
+  }
+  .toggle::before {
+    content: '';
+    position: absolute;
+    inset: var(--space-8);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-full);
+    background: var(--color-bg-surface);
+    box-shadow: var(--shadow-floating);
+    transition: transform 200ms var(--ease-out);
+  }
+  .toggle:hover::before {
+    transform: scale(1.08);
+  }
+  .toggle :global(svg) {
+    position: relative;
+  }
+  .toggle :global(.toggle__play),
+  .toggle.is-paused :global(.toggle__pause) {
+    display: none;
+  }
+  .toggle.is-paused :global(.toggle__play) {
+    display: block;
   }
   .screens__row:focus-visible {
     outline-offset: 4px;
@@ -114,3 +186,31 @@ const sizes = size === 'cover' ? '(max-width: 767px) 220px, 300px' : '(max-width
     }
   }
 </style>
+
+<script>
+  // Looping screen videos: play muted while on screen. Reduced motion starts paused
+  // (the poster shows instead). The button pauses or plays; the choice sticks.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const media of document.querySelectorAll<HTMLElement>('[data-loop]')) {
+    const video = media.querySelector('video');
+    const button = media.querySelector<HTMLButtonElement>('[data-toggle]');
+    if (!video || !button) continue;
+    let paused = reduce;
+    let visible = false;
+    const sync = () => {
+      button.classList.toggle('is-paused', paused);
+      button.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+      if (!paused && visible) video.play().catch(() => {});
+      else video.pause();
+    };
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }, { threshold: 0.25 }).observe(video);
+    button.addEventListener('click', () => {
+      paused = !paused;
+      sync();
+    });
+    sync();
+  }
+</script>

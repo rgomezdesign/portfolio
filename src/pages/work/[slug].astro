@@ -141,7 +141,7 @@ const year = new Date().getFullYear();
 <script>
   // Case study images: no right-click "Save image" and no drag-to-desktop. (Screenshots can't be blocked.)
   const main = document.querySelector<HTMLElement>('[data-protect-images]');
-  const isImage = (t: EventTarget | null) => t instanceof Element && !!t.closest('img, picture');
+  const isImage = (t: EventTarget | null) => t instanceof Element && !!t.closest('img, picture, video');
   main?.addEventListener('contextmenu', (e) => isImage(e.target) && e.preventDefault());
   main?.addEventListener('dragstart', (e) => isImage(e.target) && e.preventDefault());
 </script>
